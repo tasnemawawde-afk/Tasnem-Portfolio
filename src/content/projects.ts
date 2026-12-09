@@ -29,21 +29,22 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: "asyncproof",
-    title: "AsyncProof – AI-Assisted Formal Verification of Asynchronous Controllers (in progress)",
+    title: "AsyncProof – AI-Assisted Formal Verification of Asynchronous Controllers",
     description:
-      "Building an open-source tool that converts timing diagrams of asynchronous controllers (for example the bit-cycle control of an asynchronous SAR ADC) into Signal Transition Graphs, verifies them formally with Workcraft (consistency, deadlock freedom, output persistency, complete state coding) and synthesises the control logic. Built an independent Python STG checker with counterexample traces and behavioural equivalence, cross-validated against Workcraft, with 247 automated tests including integration tests in Docker. A feasibility study showed that a single misread causal arrow passes every formal check yet yields a different circuit, which led to a human confirmation step and an extraction-accuracy benchmark. Developed spec-first with an AI coding agent, reviewing its output through testing.",
+      "Built an open-source tool that converts timing diagrams of asynchronous controllers (for example the bit-cycle control of an asynchronous SAR ADC) into Signal Transition Graphs, verifies them formally with Workcraft (consistency, deadlock freedom, output persistency, complete state coding) and synthesises the control logic. Every failure comes with a plain explanation, a state table and a counterexample trace, and for state-coding failures the tool proposes fixes that are re-verified before they are shown; one click applies a fix and re-runs verification. Built an independent Python STG checker cross-validated against Workcraft, with 470+ automated tests, bug-injection (mutation) testing and end-to-end tests in Docker. A feasibility study showed that a single misread causal arrow passes every formal check yet yields a different circuit, which led to a human confirmation step and an extraction-accuracy benchmark: on 22 diagrams, an improved prompt raised arc accuracy from 30% to 51%, and every misreading was caught before verification. Developed spec-first with an AI coding agent, reviewing its output through testing.",
     technologies: [
       "Python",
       "Workcraft",
       "Formal verification",
       "Signal Transition Graphs",
+      "React",
       "Docker",
       "LLM agents",
     ],
     domain: "Formal Verification / Asynchronous Design",
     highlights: [
       { value: "5", label: "Formal properties" },
-      { value: "247", label: "Automated tests" },
+      { value: "470+", label: "Automated tests" },
       { value: "2", label: "Independent checkers" },
     ],
   },
